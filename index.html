@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#167ac8">
+  <title>Slope Rush — Snowboard Park</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="syncd-ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="heart" d="M12 22 2 12Q-2 7 3 3Q7 0 12 5Q17 0 21 3Q26 7 22 12Z"/>
+    <path id="cup" d="M6 3H18V7Q18 15 12 16Q6 15 6 7ZM6 5H2Q2 12 8 12M18 5H22Q22 12 16 12M12 16V20M7 21H17"/>
+    <path id="next" d="M1 2H8L15 12L8 22H1L8 12ZM12 2H19L26 12L19 22H12L19 12Z"/>
+    <g id="wordmark" fill-rule="evenodd">
+      <path d="M92 0H19L4 15V56L16 67H55V86H1V112H72L87 97V55L75 44H36V26H92Z M99 0H133V84H173V112H99Z M194 0H260L273 14V98L259 112H193L180 99V15ZM214 27V85H239V27Z M282 0H360L373 13V64L359 78H315V112H282ZM315 26V52H340V26Z M381 0H461V26H414V43H455V68H414V86H461V112H381Z"/>
+      <path fill="var(--rush,currentColor)" d="M2 121H97L112 136V190L96 204L116 259H73L56 209H43V259H2ZM43 153V179H72V153Z M122 121H163V226H191V121H232V242L215 259H138L122 243Z M349 121H260L242 139V190L256 204H303V226H242V259H327L345 241V189L332 175H284V153H349Z M357 121H398V172H427V121H468V259H427V206H398V259H357Z"/>
+    </g>
+  </defs>
+</svg>
+<main id="game">
+  <canvas id="snow" aria-label="Snowboard course"></canvas>
+  <header>
+    <div id="record" class="badge"><svg viewBox="0 0 24 24" class="line"><use href="#cup"/></svg><div><small>Best score</small><strong id="best">0</strong></div></div>
+    <div id="hud" hidden>
+      <div class="badge"><div><small>Score</small><strong id="points">0</strong></div><span id="speed"></span></div>
+      <div class="badge clock"><strong id="time">1:30</strong><div id="lives"><svg viewBox="0 0 24 24"><use href="#heart"/></svg><svg viewBox="0 0 24 24"><use href="#heart"/></svg><svg viewBox="0 0 24 24"><use href="#heart"/></svg></div></div>
+    </div>
+    <nav>
+      <button id="sound" aria-label="Mute sound" title="Sound"><svg viewBox="0 0 24 24" class="line"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path id="waves" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/><path id="mute" d="M16 9L22 15M22 9L16 15"/></svg></button>
+      <button id="help" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24" class="line"><path d="M7.7 8C8 2 17 2 17 8C17 12 12 11 12 15M12 19.5V20" stroke-width="3"/></svg></button>
+      <button hidden id="pause" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg></button>
+    </nav>
+  </header>
+  <section id="intro" aria-label="Slope Rush">
+    <h1>
+      <svg viewBox="-45 -20 590 322" role="img" aria-label="Slope Rush">
+        <g transform="translate(68 7) skewX(-14)" stroke-linejoin="round" color="#092044">
+          <path fill="currentColor" d="M12 9L-90 13L9 20M12 24L-45 28L10 34M12 75L-54 80L6 84M10 121L-72 122L7 132M4 143L-45 144L8 149M8 227L-70 229L8 240M420 95L524 90L427 85M444 120L548 115L433 106M427 185L517 180L442 175M426 251L506 245L448 240"/>
+          <use href="#wordmark" fill="currentColor" stroke="currentColor" stroke-width="20" y="15" x="-3"/>
+          <use href="#wordmark" fill="currentColor" stroke="currentColor" stroke-width="20"/>
+          <use href="#wordmark" fill="#9cc7ec" style="--rush:#69bd39" y="6"/>
+          <use href="#wordmark" fill="white" style="--rush:#ceff32"/>
+        </g>
+      </svg>
+    </h1>
+    <div id="launch">
+      <button id="start" class="cta">Start run <svg viewBox="0 0 28 24"><use href="#next"/></svg></button>
+      <div id="rules"><svg viewBox="0 0 24 24" class="line"><circle cx="12" cy="14" r="8"/><path d="M10 2H14M12 2V5M18 8L20 6M12 10V14L15 15"/></svg>90 sec <i></i><svg viewBox="0 0 24 24"><use href="#heart"/></svg>3 lives</div>
+    </div>
+    <footer id="keys">
+      <span><kbd>Space</kbd><b>/</b><kbd>↑</kbd>Jump</span>
+      <span><kbd>←</kbd><kbd>→</kbd>Spin</span>
+      <span><kbd>Q</kbd><kbd>E</kbd>Flip</span>
+      <span><kbd>↓</kbd>Tuck</span>
+      <span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd>Grab</span>
+    </footer>
+    <div id="phoneTip">Jump, spin &amp; grab. Match the slope to score!</div>
+  </section>
+  <section id="controls" aria-label="Ride controls" hidden>
+    <div class="pad">
+      <button data-key="KeyQ">↶<small>Back</small></button><button data-key="KeyE">↷<small>Front</small></button>
+      <button data-key="ArrowLeft">←<small>Spin</small></button><button data-key="ArrowRight">→<small>Spin</small></button>
+    </div>
+    <div class="pad actions">
+      <button data-key="KeyA">Indy</button><button data-key="KeyS">Melon</button><button data-key="KeyD">Nose</button><button data-key="KeyF">Tail</button>
+      <button data-key="ArrowDown">Tuck</button><button data-key="Space">Jump</button>
+    </div>
+  </section>
+  <div id="overlay" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+      <h2 id="heading">How to play</h2>
+      <div id="guide">
+        <p>Mix tricks to multiply your points. Match the slope to bank them. A crash costs one life and the combo.</p>
+        <dl>
+          <dt>Jump</dt><dd>Space or ↑ &nbsp;·&nbsp; Jump at orange arrows to clear gaps</dd>
+          <dt>Tuck</dt><dd>Hold ↓ to build speed</dd>
+          <dt>Spin</dt><dd>Hold ← or → &nbsp;·&nbsp; Release to finish a 180° turn</dd>
+          <dt>Flip</dt><dd>Q back / E front &nbsp;·&nbsp; Hold for a full flip</dd>
+          <dt>Grab</dt><dd>Hold A/S/D/F or Z/X/C/V for Indy, Melon, Nose or Tail</dd>
+          <dt>Grind</dt><dd>Land on a rail. Jump off to keep chaining.</dd>
+        </dl>
+        <p class="touchNote">On touchscreens, hold two buttons to mix tricks.</p>
+      </div>
+      <div id="results" hidden><small id="reason"></small><output id="total"></output><strong id="personal"></strong></div>
+      <button class="cta" id="confirm">Got it</button>
+    </section>
+  </div>
+</main>
+<script src="syncd-game.js"></script>
+<script src="art.js"></script>
+<script src="ride.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
